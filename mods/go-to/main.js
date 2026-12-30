@@ -1,8 +1,11 @@
+// Changed for orbit-herdr: finds files too, grouped per workspace.
 import { View, div, svg, image } from "gpui-kit";
 import { InputState, ScrollHandle, h_flex, v_flex } from "gpui-base";
-import { agents, checking, closeOverlay, hc, nextCommand, panes, props, run, shared, spaces, terminals, theme, window } from "herdr";
+import { agents, checking, closeOverlay, hc, nextCommand, panes, props, run, setShared, shared, spaces, terminals, theme, window } from "herdr";
 import * as C from "./controls.js";
 import * as fieldKeys from "./fieldkeys.js";
+import { Files } from "./files.js";
+import * as fileOps from "./ops.js";
 import { age, rows, selectedIndex } from "./rows.js";
 import { Preview } from "./preview.js";
 
@@ -23,14 +26,15 @@ export default class GoTo extends View {
     const p = props() ?? {};
     this.overlay = p.overlay;
     this.list = [];
-    this.expanded = false;
+    this.files = new Files();
     this.preview = new Preview();
     this.scroll = ScrollHandle.new();
     this.handle = cx.focus_handle();
-    this.input = InputState.new({ placeholder: "Go to an agent, space, tab or terminal…" });
+    this.input = InputState.new({ placeholder: "Go to an agent, tab, terminal or file…" });
     this.input.on("change", (_e, cx) => {
       this.selected = null;
       this.scroll.scroll_to_item(0);
+      this.files.load(spaces(), Boolean(this.input.value().trim()), cx);
       cx.notify();
     });
     this.input.on("submit", (_e, cx) => this.pick(this.current, cx));
@@ -38,6 +42,7 @@ export default class GoTo extends View {
     if (p.query) this.input.set_value(p.query);
     this.input.focus();
     if (checking()) return;
+    this.files.load(spaces(), false, cx);
     cx.timer.after(600, () => this.input.focus());
     cx.timer.every(30000, cx => { if (window()?.visible) cx.notify(); });
     cx.spawn(async cx => {
@@ -58,27 +63,33 @@ export default class GoTo extends View {
 
   pick(row, cx) {
     if (!row || this.gone) return;
-    if (row.fold) {
-      this.expanded = !this.expanded;
-      this.selected = row.id;
-      this.input.focus();
-      cx.notify();
-      return;
-    }
     this.gone = true;
     closeOverlay(this.overlay);
-    run(...row.action);
+    if (row.file) this.openFile(row);
+    else run(...row.action);
+  }
+
+  // In the editor of the tab its workspace shows, split in beside a pane when there is none.
+  openFile(row) {
+    const space = spaces().find(s => s.id === row.space);
+    const tab = space?.tabs.find(t => t.active) ?? space?.tabs[0];
+    if (!tab) return;
+    const here = panes().filter(p => p.tab === tab.id);
+    const editor = here.find(p => p.mod === "file-editor");
+    const beside = here.find(p => p.focused) ?? here[0];
+    if (!editor && !beside) return;
+    if (!space.active) run("space.select", { id: space.id });
+    fileOps.remember(row.file.project, row.file.path);
+    setShared("file-editor.open", { tab: tab.id, path: fileOps.under(row.file.root, row.file.path), on: null, at: Date.now(), select: null });
+    if (editor) run("pane.focus", { pane: editor.pane });
+    else run("pane.split", { pane: beside.pane, direction: "right", mod: "file-editor", props: { tab: tab.id } });
   }
 
   header(t, r, selected) {
     const tint = t[r.status] ?? t.muted;
     return h_flex().id(r.id).h(height(r)).flex_none().items_center().px(10).gap(7).rounded(6)
-      .when(r.fold, el => el.cursor_pointer().hover(s => s.bg(t.hover))
-        .on_click((_e, cx) => this.pick(r, cx)))
-      .when(selected, el => el.bg(t.selected))
       .when(r.status === "working", el => el.child(svg("mods/workspace-chrome/spinner.svg").size(11).text_color(tint)))
       .when(r.status === "blocked" || r.status === "done", el => el.child(div().size(7).rounded(4).bg(tint)))
-      .when(r.fold, el => el.child(C.chevron(t, this.expanded)))
       .child(div().text_size(11.5).font_semibold().text_color(r.status === "idle" ? t.muted : tint).child(r.title))
       .child(div().text_size(11.5).text_color(t.dim).child(String(r.count)));
   }
@@ -89,7 +100,8 @@ export default class GoTo extends View {
       .cursor_pointer().when(selected, el => el.bg(t.selected))
       .hover(s => s.bg(t.hover))
       .on_click((_e, cx) => this.pick(r, cx))
-      .child(h_flex().w(20).flex_none().justify_center().when(Boolean(r.program?.icon), el => el.child(icon(r.program, t))))
+      .child(h_flex().w(20).flex_none().justify_center().when(Boolean(r.program?.icon), el => el.child(icon(r.program, t)))
+        .when(Boolean(r.file), el => el.child(svg("mods/workspace-chrome/file-text.svg").size(15).text_color(t.muted))))
       .child(v_flex().flex_1().min_w(0).gap(1)
         .child(div().truncate().font_semibold().text_size(13).text_color(t.foreground).child(r.title))
         .child(div().truncate().text_size(11.5).text_color(t.muted).child(r.detail)))
@@ -102,7 +114,7 @@ export default class GoTo extends View {
     const t = theme(), now = Date.now(), hidden = Boolean(shared("names.hidden"));
     const list = this.list = rows({
       spaces: spaces(), panes: panes(), agents: agents(), terminals: terminals(),
-      marks: shared("agents.unread"), hidden, query: this.input.value(), expanded: this.expanded,
+      marks: shared("agents.unread"), hidden, query: this.input.value(), files: this.files,
     });
     const index = selectedIndex(list, this.selected);
     const current = this.current = list[index];
@@ -113,7 +125,7 @@ export default class GoTo extends View {
     const show = agent && !hidden && !checking() && window()?.active && window()?.visible;
     this.preview.update(show ? agent : null, cx, screen);
     const total = list.reduce((sum, row) => sum + height(row), 0);
-    const verb = !current?.fold ? "Go to" : this.expanded ? "Collapse" : "Expand";
+    const verb = current?.file ? "Open" : "Go to";
     return v_flex().id(MOD).track_focus(this.handle).w_full().min_h(0).bg(t.popover).p(18).gap(10)
       .on_key_down((e, cx) => {
         if (!this.handle.is_focused()) return;

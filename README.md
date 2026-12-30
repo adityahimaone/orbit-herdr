@@ -24,7 +24,7 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 | --- | --- |
 | `Cmd+1` to `9` | Workspace |
 | `Ctrl+1` to `9` | Tab |
-| `Cmd+P` | Go to; waiting agents first |
+| `Cmd+P` | Agents, tabs and files, by workspace; waiting agents first |
 | `Cmd+Shift+U` | Agent that has waited longest, then the next |
 | `Cmd+W` | Close the pane; the last one closes the tab |
 | `Cmd+Shift+W` | Close the workspace |
@@ -50,7 +50,9 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 | Path | From | Changed |
 | --- | --- | --- |
 | `mods/orbit-moon`, `mods/new-workspace`, `mods/orbit-cards`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
-| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; New space opens the dialog; New folder button moved to the right-click menu |
+| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; lettered tiles on the folded rail; New space opens the dialog; New folder button moved to the right-click menu |
+| `mods/go-to` | herdr-powertools 25d54f0 | Grouped per workspace; finds files (`match.js`, `ops.js`, `sh.js` copied from `go-to-file`) |
+| `mods/agent-usage` | herdr-powertools 25d54f0 | Nothing on the folded rail until there is a reading |
 | `mods/side-names` | herdr-powertools 25d54f0 | New space opens the dialog |
 | `mods/git-panel` | herdr-powertools 25d54f0 | Commit message writer off (`write.js`) |
 | `mods/open-with` | herdr-kanso 5eaef55 | No |

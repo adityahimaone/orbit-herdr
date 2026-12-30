@@ -585,6 +585,8 @@ export default class Glance {
       cx.spawn(async (cx) => { await cx.sleep(0); if (usageOn()) this.fitBlock(this.rowCount); });
     }
     const t = theme(), width = sidebarWidth();
+    // Orbit: a rail with nothing read yet shows nothing, not a dash and a button.
+    if (width < 160 && !rows.length) return div().size_full();
     return width < 160
       ? v_flex().size_full().items_center().pb(2).child(this.rail(t, rows)).child(this.refreshButton(t))
       : this.side(t, rows, width);

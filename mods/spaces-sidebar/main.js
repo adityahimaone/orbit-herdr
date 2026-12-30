@@ -33,7 +33,7 @@ import * as external from "./external-apps.js";
 import * as stacks from "./stacks.js";
 import Menu, { naming, openMenu } from "./menu.js";
 import Appearance, { removeImport } from "./appearance.js";
-import { EMOJI, folderMark, spaceTile, letterMark, numberMark } from "./marks.js";
+import { EMOJI, folderMark, spaceTile, letterMark, numberMark, railTile } from "./marks.js";
 import Naming from "./naming.js";
 import * as names from "./names.js";
 import { PALETTE, DEFAULT_COLOR, lettersOn, markFill } from "./colors.js";
@@ -1548,32 +1548,19 @@ export default class Spaces extends View {
   // space is still recognised, and its name in a tooltip (as sheet-side).
   compact({ w }, t) {
     const label = names.space(w.name); // hide names
-    const letters = lettersOn();
-    const icon = this.spaceIcons?.[w.id];
-    const fill = markFill(t, (shared("space.colors") ?? {})[w.id], letters);
-    const emoji = letters ? null : EMOJI.exec(label)?.[0];
     const state = this.statusOf(w);
     return railCell(h_flex()
       .id(`space-${w.id}`)
-      .relative()
-      .w(RAIL_CELL)
-      .h(26)
-      .rounded(6)
+      .w(RAIL_CELL + 6)
+      .h(34)
+      .flex_none()
       .justify_center()
       .items_center()
-      // The "!" is wider than the room beside the mark, which moves 4 px to the left for it.
-      .when(state === "blocked", (el) => el.pr(8))
-      .when(w.active, (el) => el.bg(t.selected))
-      .when(!w.active, (el) => el.hover((s) => s.bg(t.hover)))
+      .cursor_pointer()
       .on_click(() => run("space.select", { id: w.id }))
-      .tooltip(label)
-      .child(icon ? spaceTile(icon, fill)
-        : letters ? div().size(18).flex_none().child(letterMark(label, fill))
-        : emoji ? div().text_size(14).child(emoji)
-        : div().size(14).rounded(5).bg(fill).opacity(w.active ? 1 : 0.75))
-      // A space speaks up only when something in it needs you or is done.
-      .child(state === "blocked" || state === "done" ? railStatus(t, state)
-        : div().absolute().right(2).text_size(10).text_color(tone(t, state)).child("·")));
+      .on_mouse_down("right", () => this.menu("space", { id: w.id, git: null, nested: false, kids: [], open: null, stacks: [], on: w.machine ?? null, local: !w.machine }))
+      .tooltip(w.index < 10 ? `${label} · ⌘${w.index}` : label)
+      .child(railTile({ label, fill: markFill(t, (shared("space.colors") ?? {})[w.id], true), icon: this.spaceIcons?.[w.id], active: w.active, status: state, t })));
   }
 
   // A color for each space that has none, the least used first. A space no longer listed loses its

@@ -25,15 +25,24 @@ export default class OrbitMoon extends View {
     cx.spawn(async () => { for (;;) if (await nextCommand() === "next") goTo(urgent()); });
   }
 
-  render() {
+  render(cx) {
     const t = theme(), all = agents();
     const state = urgent();
     const count = all.filter(a => a.status === state).length;
     const color = { blocked: t.blocked, done: t.done, working: t.accent }[state] ?? t.dim;
-    return div()
-      .id("moon").relative().size_full().overflow_hidden()
+    const moon = div().id("moon").relative().size_full().overflow_hidden()
+      .on_size_change((size, cx) => {
+        const narrow = size.width < 160;
+        if (narrow !== this.narrow) { this.narrow = narrow; cx.notify(); }
+      })
       .when(state !== "idle", el => el.cursor_pointer()
-        .on_click(() => goTo(state)))
+        .on_click(() => goTo(state)));
+    // On the rail: the moon alone, with the count under it.
+    if (this.narrow) return moon.flex().flex_col().items_center().justify_end().pb(8).gap(2)
+      .tooltip(words[state](count))
+      .child(image(`mods/orbit-moon/rail-${state}.png`).w(36).h(36))
+      .when(state !== "idle", el => el.child(div().text_size(12).font_semibold().text_color(color).child(String(count))));
+    return moon
       .child(image(`mods/orbit-moon/${state}.png`).w(268).h(260))
       .child(div().absolute().left(12).bottom(12).px(8).py(3).rounded(6).bg(t.chrome).text_size(12.5).font_semibold().text_color(color)
         .child(words[state](count)));

@@ -78,3 +78,21 @@ export function numberMark(n, status, t) {
     .when(full, el => el.bg(color)).items_center().justify_center()
     .text_size(10.5).font_bold().text_color(full ? ink(color) : color ?? t.dim).child(n < 10 ? String(n) : "");
 }
+
+// Orbit: the rail's tile. Two letters in the space's color tell spaces apart, the dot in the
+// corner says what an agent there is doing, and the shown space has an accent frame.
+export function initials(name) {
+  const parts = String(name).split(/[-_ ./]+/).filter(Boolean);
+  const two = parts.length > 1 ? [...parts[0]][0] + [...parts[1]][0] : [...(parts[0] ?? "?")].slice(0, 2).join("");
+  return two.toUpperCase();
+}
+
+export function railTile({ label, fill, icon, active, status, t }) {
+  const dot = { blocked: t.blocked, done: t.done, working: t.working }[status];
+  return h_flex().relative().size(30).rounded(8).items_center().justify_center()
+    .border(1.5).border_color(active ? t.accent : t.border)
+    .when(active, el => el.bg(t.selected))
+    .child(icon ? spaceTile(icon, fill)
+      : div().text_size(12).font_bold().text_color(active ? t.foreground : fill).child(initials(label)))
+    .when(Boolean(dot), el => el.child(div().absolute().right(-3).top(-3).size(9).rounded(5).bg(dot).border(1.5).border_color(t.chrome)));
+}

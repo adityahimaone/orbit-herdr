@@ -1,13 +1,6 @@
+// Changed for orbit-herdr: grouped per workspace, with the files of the open workspaces.
 import * as alias from "./alias.js";
 import { agentAction, byAttention } from "./attention.js";
-
-const groups = {
-  blocked: "Needs you",
-  done: "Done",
-  working: "Working",
-  other: "Tabs & terminals",
-  idle: "Idle",
-};
 
 // The mods of this repository that open as a pane, by the README's names. Another mod keeps its
 // folder's name.
@@ -63,13 +56,12 @@ function destination(space, tab, item, agent, hidden) {
   };
 }
 
-export function rows({ spaces, panes, agents, terminals, marks, hidden, query, expanded }) {
+export function rows({ spaces, panes, agents, terminals, marks, hidden, query, files }) {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   const tabs = new Map();
   for (const space of spaces) {
     for (const tab of space.tabs) tabs.set(tab.id, { space, tab, occupied: false });
   }
-  const buckets = new Map(Object.keys(groups).map(k => [k, []]));
   const targets = [];
   const positions = new Map(), sizes = new Map();
   for (const p of panes) {
@@ -82,6 +74,7 @@ export function rows({ spaces, panes, agents, terminals, marks, hidden, query, e
     if (!target) return;
     target.occupied = true;
     const row = destination(target.space, target.tab, item, agent, hidden);
+    row.space = target.space.id;
     const position = positions.get(item.pane);
     const where = ["Tab " + target.tab.index];
     if (item.helper) where.push("Helper " + item.address.split("/").pop());
@@ -98,19 +91,34 @@ export function rows({ spaces, panes, agents, terminals, marks, hidden, query, e
   const key = row => JSON.stringify([row.title, row.detail]);
   const counts = new Map();
   for (const row of targets) counts.set(key(row), (counts.get(key(row)) || 0) + 1);
+  const found = [];
   for (const row of targets) {
     const k = key(row);
     if (counts.get(k) > 1) row.detail += " · " + row.where;
     const search = [row.search, row.title, row.detail].join(" ").toLowerCase();
-    if (terms.every(term => search.includes(term))) buckets.get(row.status).push(row);
+    if (terms.every(term => search.includes(term))) found.push(row);
   }
 
+  // What waits for a person stays on top; the rest is under its workspace, the shown one first.
   const out = [];
-  for (const [status, members] of buckets) {
-    if (!members.length) continue;
-    const fold = status === "idle" && !terms.length;
-    out.push({ id: "group-" + status, header: true, fold, status, title: groups[status], count: members.length });
-    if (!fold || expanded) out.push(...members);
+  const waits = row => row.status === "blocked" || row.status === "done";
+  const urgent = found.filter(waits);
+  if (urgent.length) out.push({ id: "group-needs", header: true, status: "blocked", title: "Needs you", count: urgent.length }, ...urgent);
+  const seen = new Set();
+  for (const space of [...spaces].sort((a, b) => Number(b.active) - Number(a.active))) {
+    const members = found.filter(row => row.space === space.id && !waits(row));
+    const listed = files ? files.of(space, query, seen).map(f => {
+      const cut = f.path.lastIndexOf("/");
+      const name = f.path.slice(cut + 1), folder = cut < 0 ? "" : f.path.slice(0, cut);
+      return {
+        id: `file-${space.id}-${f.path}`, status: "other", space: space.id, file: f,
+        title: hidden ? alias.label(name, "File") : name, detail: hidden ? "" : folder, tag: "", since: null, agent: null,
+      };
+    }) : [];
+    if (!members.length && !listed.length) continue;
+    const project = hidden ? alias.project(space.name) : space.name;
+    out.push({ id: "group-" + space.id, header: true, status: "space", title: project + (space.active ? " · here" : ""), count: members.length + listed.length });
+    out.push(...members, ...listed);
   }
   return out;
 }
@@ -118,7 +126,7 @@ export function rows({ spaces, panes, agents, terminals, marks, hidden, query, e
 // Keep selection by identity through live status changes. If a target goes
 // away, choose a real destination, never a header above search results.
 export function selectedIndex(rows, id, step = 0) {
-  const selectable = rows.map((r, i) => r.header && !r.fold ? -1 : i).filter(i => i >= 0);
+  const selectable = rows.map((r, i) => r.header ? -1 : i).filter(i => i >= 0);
   if (!selectable.length) return -1;
   const at = selectable.findIndex(i => rows[i].id === id);
   return selectable[(Math.max(0, at) + step + selectable.length) % selectable.length];
