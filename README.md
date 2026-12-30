@@ -71,13 +71,14 @@ To take an update, compare the new version with the commit above, copy what is w
 
 ## Orbit cards
 
-The status bar shows how many Orbit cards need me; clicking it lists them with what is running and waiting for review. A card's **Open as workspace** fills the New workspace dialog with its repository folder (remembered per Orbit workspace) and a new branch from the card's base branch. It only reads from Orbit, through `orbit-link call`, so the agent token stays in orbit-link's store and the mod never sees it. It reads every 2 minutes while the window is visible.
+The status bar shows how many Orbit cards need me; clicking it lists them with what is running and waiting for review. A card's **Open as workspace** fills the New workspace dialog with its repository folder (remembered per Orbit workspace) and a new branch from the card's base branch. It only reads from Orbit, through `orbit-link call --app herdr`, so there is no token to keep. It reads every 2 minutes while the window is visible.
 
 Set up once:
 
-1. In Orbit, MCP hub > Agents: add an agent for Herdr with the `orbit` connection.
-2. In MCP hub > Rules, let it run `orbit/kanban_boards`, `orbit/kanban_cards` and `orbit/kanban_card` without approval.
-3. On the Mac, save its four values: `orbit-link set ORBIT_MCP_URL`, then `ORBIT_MCP_TOKEN`, `ORBIT_MCP_ACCESS_ID`, `ORBIT_MCP_ACCESS_SECRET`. Type them there, never in a chat.
+1. Update `orbit-link` on the Mac to version 7 or newer and run `orbit-link install`.
+2. In Orbit, MCP hub > Agents > **Connect app**: your Mac, then Herdr. It should say "Works".
+
+The `ORBIT_MCP_*` values are no longer used by this mod. `orbit-link` needs to be running.
 
 On each board, choose what agents may see; a board set to none does not show up.
 
