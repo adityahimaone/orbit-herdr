@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "New workspace",
+  "overlay": { "kind": "dialog", "width": 520 },
+  "palette": [
+    { "title": "New workspace…", "command": "mod.open", "args": { "name": "new-workspace" }, "words": "folder agent worktree project space" }
+  ]
+}

@@ -1,6 +1,6 @@
 # orbit-herdr
 
-My window for [Herdr](https://herdr.dev): one list of workspaces with their agents, a Git panel, keys like cmux, and a moon that shows whether an agent needs me.
+My window for [Herdr](https://herdr.dev): workspaces and their agents in the sidebar, Power Tools' panels, a new-workspace dialog, keys like cmux, and a moon that shows whether an agent needs me.
 
 ![The window](docs/shots/1-window.png)
 
@@ -14,7 +14,7 @@ node install.mjs             # back up, install, switch to the layout
 node install.mjs --remove    # take it out and give the keys back
 ```
 
-A key you changed yourself is left alone and listed. Nothing in `settings.json` changes.
+A key you changed yourself is left alone and listed. In `settings.json` only `notifications` changes, to `system` (macOS notifications); `--remove` puts it back.
 
 If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 
@@ -33,17 +33,34 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 | `Cmd+Option+B` | Right panel |
 | `Ctrl+Shift+H J K L` | Resize the pane |
 | `Cmd+Shift+O` | Open the folder in an editor |
+| `Cmd+N` | New workspace: folder, agent, worktree |
+| `Cmd+O` | Go to file |
+| `Cmd+Shift+F` | Search the project |
+| `Cmd+Shift+E`, `Ctrl+Cmd+G` | File editor, Git panel |
+| `Ctrl+Cmd+U` | Agent usage |
+| `Alt+Q` | Quick actions |
+| `Ctrl+Shift+M` | Machine stats |
+| `Cmd+Shift+H` | Hide names, for screen sharing |
+| `Cmd+Shift+Left`, `Right` | Back, forward |
+| `Ctrl+Cmd+M`, `P` | Spotify player, play or pause |
 
 ## What is in it
 
 | Path | From | Changed |
 | --- | --- | --- |
-| `mods/orbit-moon`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
-| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number (`marks.js`, `main.js`) |
+| `mods/orbit-moon`, `mods/new-workspace`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
+| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; New space opens the dialog |
+| `mods/side-names` | herdr-powertools 25d54f0 | New space opens the dialog |
 | `mods/git-panel` | herdr-powertools 25d54f0 | Commit message writer off (`write.js`) |
-| `mods/git-diff`, `mods/go-to` | herdr-powertools 25d54f0 | No |
 | `mods/open-with` | herdr-kanso 5eaef55 | No |
-| `layouts/orbit.json` | herdr-powertools' layout, itself from Herdr's `main` | Trimmed; moon added |
+| Every other mod | herdr-powertools 25d54f0 | No |
+| `layouts/orbit.json` | herdr-powertools' layout, itself from Herdr's `main` | Database panel and holiday extras out; moon added; theme |
+
+Database Explorer is the one feature left out.
+
+## Agent usage and accounts
+
+Claude, Codex, agy and the other agents are in one widget. Its online quota checks are off, so it runs none of those CLIs until you turn a check on in Power Tools Settings. Claude's limits need the status line helper set up from the same page. Issues uses the `gh` sign-in you already have.
 
 Test files of the copied mods are left out. [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) and [herdr-kanso](https://github.com/jlopezlira/herdr-kanso) are Apache 2.0; see `licenses/`.
 
@@ -53,4 +70,4 @@ To take an update, compare the new version with the commit above, copy what is w
 
 - No secrets, private settings or office data here.
 - A new mod is read before it goes in: what it runs, reads and sends.
-- No mod sends code to an AI provider or types into an agent.
+- No mod of my own sends code to an AI provider or types into an agent. The Git panel's writer stays off.

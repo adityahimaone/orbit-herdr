@@ -26,6 +26,23 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const herdr = (...args) => execFileSync("herdr-app", args, { encoding: "utf8", timeout: 30000, env: { ...process.env, HERDR_APP_HOME: app } });
 const ours = existsSync(mark) ? read(mark).files : [];
 
+// macOS notifications. Settings > Alerts has the same switch; a choice made after installing stays.
+function alerts(back) {
+  const path = join(app, "settings.json");
+  const all = existsSync(path) ? read(path) : {};
+  const before = existsSync(mark) ? read(mark).notifications : undefined;
+  if (back) {
+    if (before === undefined || all.notifications !== "system") return;
+    if (before === null) delete all.notifications; else all.notifications = before;
+  } else {
+    if (before !== undefined || all.notifications === "system") return;
+    if (!dry) writeFileSync(mark, JSON.stringify({ ...read(mark), notifications: all.notifications ?? null }, null, 2) + "\n");
+    all.notifications = "system";
+  }
+  if (!dry) writeFileSync(path, JSON.stringify(all, null, 2) + "\n");
+  console.log(`Notifications ${dry ? "to set" : "set"}: ${all.notifications ?? "Herdr's default"}`);
+}
+
 function backup() {
   const to = `${app}-backup-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}`;
   cpSync(app, to, { recursive: true, filter: p => { const s = lstatSync(p); return s.isFile() || s.isDirectory() || s.isSymbolicLink(); }, verbatimSymlinks: true });
@@ -36,15 +53,19 @@ function backup() {
 function keys(back) {
   const path = join(app, "keys.json");
   const all = existsSync(path) ? read(path) : {};
-  const now = (all.global ??= {});
   const changed = [], kept = [];
-  for (const [key, { from, to }] of Object.entries(read(join(here, "keys.json")))) {
-    const [want, old] = back ? [from, to] : [to, from];
-    const is = now[key] ?? null;
-    if (same(is, want)) continue;
-    if (!same(is, old) && !(is === null && !back)) { kept.push(`${key}: ${JSON.stringify(is)}`); continue; }
-    if (want === null) delete now[key]; else now[key] = want;
-    changed.push(key);
+  for (const [section, wanted] of Object.entries(read(join(here, "keys.json")))) {
+    const now = (all[section] ??= {});
+    const at = section === "global" ? "" : `${section}: `;
+    for (const [key, { from, to }] of Object.entries(wanted)) {
+      const [want, old] = back ? [from, to] : [to, from];
+      const is = now[key] ?? null;
+      if (same(is, want)) continue;
+      if (!same(is, old) && !(is === null && !back)) { kept.push(`${at}${key}: ${JSON.stringify(is)}`); continue; }
+      if (want === null) delete now[key]; else now[key] = want;
+      changed.push(at + key);
+    }
+    if (!Object.keys(now).length) delete all[section];
   }
   if (!dry && changed.length) writeFileSync(path, JSON.stringify(all, null, 2) + "\n");
   console.log(`Keys ${dry ? "to change" : "changed"}: ${changed.join(", ") || "none"}`);
@@ -55,6 +76,7 @@ if (remove) {
   if (!ours.length) stop("the kit is not installed here.");
   if (!dry) { backup(); herdr("do", "layout.switch", '{"name":"main"}'); }
   keys(true);
+  alerts(true);
   for (const f of ours) { console.log(`Remove ${f}`); if (!dry) rmSync(join(app, f), { recursive: true, force: true }); }
   if (!dry) rmSync(mark, { force: true });
 } else {
@@ -68,8 +90,9 @@ if (remove) {
     if (ours.includes(f)) rmSync(join(app, f), { recursive: true, force: true });
     cpSync(join(here, f), join(app, f), { recursive: true });
   }
-  if (!dry) { mkdirSync(dirname(mark), { recursive: true }); writeFileSync(mark, JSON.stringify({ files: [...new Set([...ours, ...files])] }, null, 2) + "\n"); }
+  if (!dry) { mkdirSync(dirname(mark), { recursive: true }); writeFileSync(mark, JSON.stringify({ ...(existsSync(mark) ? read(mark) : {}), files: [...new Set([...ours, ...files])] }, null, 2) + "\n"); }
   if (!dry) for (const f of files.filter(f => f.startsWith("mods/"))) { herdr("check", join(app, f)); console.log(`Check passed: ${f}`); }
   keys(false);
+  alerts(false);
   if (!dry) { herdr("do", "layout.switch", '{"name":"orbit"}'); console.log(herdr("status").match(/"errors": \[[^]*?\]/)?.[0] ?? "status has no errors field"); }
 }

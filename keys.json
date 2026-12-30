@@ -1,154 +1,492 @@
 {
-  "cmd-w": {
-    "from": "tab.close",
-    "to": "pane.close"
-  },
-  "cmd-p": {
-    "from": "mod.open:picker",
-    "to": "mod.open:go-to"
-  },
-  "cmd-shift-w": {
-    "from": "pane.close",
-    "to": "space.close"
-  },
-  "cmd-1": {
-    "from": "tab.select:1",
-    "to": "space.select:1"
-  },
-  "cmd-2": {
-    "from": "tab.select:2",
-    "to": "space.select:2"
-  },
-  "cmd-3": {
-    "from": "tab.select:3",
-    "to": "space.select:3"
-  },
-  "cmd-4": {
-    "from": "tab.select:4",
-    "to": "space.select:4"
-  },
-  "cmd-5": {
-    "from": "tab.select:5",
-    "to": "space.select:5"
-  },
-  "cmd-6": {
-    "from": "tab.select:6",
-    "to": "space.select:6"
-  },
-  "cmd-7": {
-    "from": "tab.select:7",
-    "to": "space.select:7"
-  },
-  "cmd-8": {
-    "from": "tab.select:8",
-    "to": "space.select:8"
-  },
-  "cmd-9": {
-    "from": "tab.select:9",
-    "to": "space.select:9"
-  },
-  "ctrl-1": {
-    "from": "space.select:1",
-    "to": "tab.select:1"
-  },
-  "ctrl-2": {
-    "from": "space.select:2",
-    "to": "tab.select:2"
-  },
-  "ctrl-3": {
-    "from": "space.select:3",
-    "to": "tab.select:3"
-  },
-  "ctrl-4": {
-    "from": "space.select:4",
-    "to": "tab.select:4"
-  },
-  "ctrl-5": {
-    "from": "space.select:5",
-    "to": "tab.select:5"
-  },
-  "ctrl-6": {
-    "from": "space.select:6",
-    "to": "tab.select:6"
-  },
-  "ctrl-7": {
-    "from": "space.select:7",
-    "to": "tab.select:7"
-  },
-  "ctrl-8": {
-    "from": "space.select:8",
-    "to": "tab.select:8"
-  },
-  "ctrl-9": {
-    "from": "space.select:9",
-    "to": "tab.select:9"
-  },
-  "ctrl-cmd-]": {
-    "from": null,
-    "to": "space.next"
-  },
-  "ctrl-cmd-[": {
-    "from": null,
-    "to": "space.prev"
-  },
-  "cmd-r": {
-    "from": null,
-    "to": "tab.rename"
-  },
-  "cmd-shift-r": {
-    "from": null,
-    "to": "space.rename"
-  },
-  "cmd-alt-b": {
-    "from": null,
-    "to": "layout.toggle:panel"
-  },
-  "cmd-shift-u": {
-    "from": null,
-    "to": "orbit-moon.next"
-  },
-  "ctrl-shift-h": {
-    "from": null,
-    "to": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "left",
-        "px": 20
+  "global": {
+    "cmd-w": {
+      "from": "tab.close",
+      "to": "pane.close"
+    },
+    "cmd-p": {
+      "from": "mod.open:picker",
+      "to": "mod.open:go-to"
+    },
+    "cmd-shift-w": {
+      "from": "pane.close",
+      "to": "space.close"
+    },
+    "cmd-1": {
+      "from": "tab.select:1",
+      "to": "space.select:1"
+    },
+    "cmd-2": {
+      "from": "tab.select:2",
+      "to": "space.select:2"
+    },
+    "cmd-3": {
+      "from": "tab.select:3",
+      "to": "space.select:3"
+    },
+    "cmd-4": {
+      "from": "tab.select:4",
+      "to": "space.select:4"
+    },
+    "cmd-5": {
+      "from": "tab.select:5",
+      "to": "space.select:5"
+    },
+    "cmd-6": {
+      "from": "tab.select:6",
+      "to": "space.select:6"
+    },
+    "cmd-7": {
+      "from": "tab.select:7",
+      "to": "space.select:7"
+    },
+    "cmd-8": {
+      "from": "tab.select:8",
+      "to": "space.select:8"
+    },
+    "cmd-9": {
+      "from": "tab.select:9",
+      "to": "space.select:9"
+    },
+    "ctrl-1": {
+      "from": "space.select:1",
+      "to": "tab.select:1"
+    },
+    "ctrl-2": {
+      "from": "space.select:2",
+      "to": "tab.select:2"
+    },
+    "ctrl-3": {
+      "from": "space.select:3",
+      "to": "tab.select:3"
+    },
+    "ctrl-4": {
+      "from": "space.select:4",
+      "to": "tab.select:4"
+    },
+    "ctrl-5": {
+      "from": "space.select:5",
+      "to": "tab.select:5"
+    },
+    "ctrl-6": {
+      "from": "space.select:6",
+      "to": "tab.select:6"
+    },
+    "ctrl-7": {
+      "from": "space.select:7",
+      "to": "tab.select:7"
+    },
+    "ctrl-8": {
+      "from": "space.select:8",
+      "to": "tab.select:8"
+    },
+    "ctrl-9": {
+      "from": "space.select:9",
+      "to": "tab.select:9"
+    },
+    "ctrl-cmd-]": {
+      "from": null,
+      "to": "space.next"
+    },
+    "ctrl-cmd-[": {
+      "from": null,
+      "to": "space.prev"
+    },
+    "cmd-r": {
+      "from": null,
+      "to": "tab.rename"
+    },
+    "cmd-shift-r": {
+      "from": null,
+      "to": "space.rename"
+    },
+    "cmd-alt-b": {
+      "from": null,
+      "to": "layout.toggle:panel"
+    },
+    "cmd-shift-u": {
+      "from": null,
+      "to": "orbit-moon.next"
+    },
+    "ctrl-shift-h": {
+      "from": null,
+      "to": {
+        "command": "pane.resize",
+        "args": {
+          "direction": "left",
+          "px": 20
+        }
       }
+    },
+    "ctrl-shift-j": {
+      "from": null,
+      "to": {
+        "command": "pane.resize",
+        "args": {
+          "direction": "down",
+          "px": 20
+        }
+      }
+    },
+    "ctrl-shift-k": {
+      "from": null,
+      "to": {
+        "command": "pane.resize",
+        "args": {
+          "direction": "up",
+          "px": 20
+        }
+      }
+    },
+    "ctrl-shift-l": {
+      "from": null,
+      "to": {
+        "command": "pane.resize",
+        "args": {
+          "direction": "right",
+          "px": 20
+        }
+      }
+    },
+    "cmd-shift-o": {
+      "from": null,
+      "to": "mod.open:open-with"
+    },
+    "cmd-alt-p": {
+      "from": null,
+      "to": "mark-agents-unread.next-attention"
+    },
+    "cmd-o": {
+      "from": null,
+      "to": "mod.open:go-to-file"
+    },
+    "cmd-shift-e": {
+      "from": null,
+      "to": "tabs-names.toggle-editor"
+    },
+    "ctrl-cmd-g": {
+      "from": null,
+      "to": "tabs-names.toggle-git"
+    },
+    "alt-q": {
+      "from": null,
+      "to": "mod.open:quick-actions"
+    },
+    "ctrl-cmd-m": {
+      "from": null,
+      "to": "mod.open:spotify-mini"
+    },
+    "ctrl-cmd-p": {
+      "from": null,
+      "to": "spotify-mini.toggle"
+    },
+    "ctrl-cmd-left": {
+      "from": null,
+      "to": "spotify-mini.previous"
+    },
+    "ctrl-cmd-right": {
+      "from": null,
+      "to": "spotify-mini.next"
+    },
+    "ctrl-cmd-up": {
+      "from": null,
+      "to": "spotify-mini.louder"
+    },
+    "ctrl-cmd-down": {
+      "from": null,
+      "to": "spotify-mini.quieter"
+    },
+    "ctrl-cmd-l": {
+      "from": null,
+      "to": "spotify-mini.like"
+    },
+    "ctrl-shift-m": {
+      "from": null,
+      "to": "mod.open:machine-stats"
+    },
+    "cmd-shift-h": {
+      "from": null,
+      "to": "hide-names.toggle"
+    },
+    "cmd-shift-left": {
+      "from": null,
+      "to": "back-and-forward.back"
+    },
+    "cmd-shift-right": {
+      "from": null,
+      "to": "back-and-forward.forward"
+    },
+    "f2": {
+      "from": "tab.rename",
+      "to": "tab.rename"
+    },
+    "shift-f2": {
+      "from": "space.rename",
+      "to": "space.rename"
+    },
+    "cmd-z": {
+      "from": null,
+      "to": "file-explorer.undo"
+    },
+    "cmd-shift-f": {
+      "from": null,
+      "to": "project-search.toggle"
+    },
+    "f4": {
+      "from": null,
+      "to": "project-search.next"
+    },
+    "shift-f4": {
+      "from": null,
+      "to": "project-search.prev"
+    },
+    "ctrl-cmd-u": {
+      "from": null,
+      "to": "mod.open:agent-usage"
+    },
+    "cmd-n": {
+      "from": "space.new",
+      "to": "mod.open:new-workspace"
     }
   },
-  "ctrl-shift-j": {
-    "from": null,
-    "to": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "down",
-        "px": 20
-      }
+  "mod:file-editor": {
+    "cmd-s": {
+      "from": null,
+      "to": "file-editor.save"
+    },
+    "ctrl-w": {
+      "from": null,
+      "to": "file-editor.close"
+    },
+    "cmd-w": {
+      "from": null,
+      "to": "file-editor.close"
+    },
+    "cmd-f": {
+      "from": null,
+      "to": "file-editor.find"
+    },
+    "cmd-alt-f": {
+      "from": null,
+      "to": "file-editor.replace"
+    },
+    "cmd-g": {
+      "from": null,
+      "to": "file-editor.find-next"
+    },
+    "cmd-shift-g": {
+      "from": null,
+      "to": "file-editor.find-prev"
+    },
+    "escape": {
+      "from": null,
+      "to": "file-editor.escape"
+    },
+    "cmd-shift-v": {
+      "from": null,
+      "to": "file-editor.preview"
+    },
+    "ctrl-shift-v": {
+      "from": null,
+      "to": "file-editor.preview"
+    },
+    "cmd-b": {
+      "from": null,
+      "to": "file-editor.bold"
+    },
+    "cmd-i": {
+      "from": null,
+      "to": "file-editor.italic"
+    },
+    "cmd-e": {
+      "from": null,
+      "to": "file-editor.code"
+    },
+    "cmd-k": {
+      "from": null,
+      "to": "file-editor.link"
+    },
+    "cmd-shift-x": {
+      "from": null,
+      "to": "file-editor.strike"
+    },
+    "cmd-shift-8": {
+      "from": null,
+      "to": "file-editor.bullets"
+    },
+    "cmd-shift-7": {
+      "from": null,
+      "to": "file-editor.numbers"
+    },
+    "cmd-shift-9": {
+      "from": null,
+      "to": "file-editor.tasks"
+    },
+    "cmd-/": {
+      "from": null,
+      "to": "file-editor.comment"
+    },
+    "alt-up": {
+      "from": null,
+      "to": "file-editor.line-up"
+    },
+    "alt-down": {
+      "from": null,
+      "to": "file-editor.line-down"
+    },
+    "cmd-shift-d": {
+      "from": null,
+      "to": "file-editor.duplicate"
+    },
+    "cmd-d": {
+      "from": null,
+      "to": "file-editor.next-same"
+    },
+    "alt-f3": {
+      "from": null,
+      "to": "file-editor.next-change"
+    },
+    "alt-shift-f3": {
+      "from": null,
+      "to": "file-editor.prev-change"
+    },
+    "cmd-\\": {
+      "from": null,
+      "to": "file-editor.split-right"
+    },
+    "cmd-alt-\\": {
+      "from": null,
+      "to": "file-editor.other-side"
+    },
+    "cmd-shift-f": {
+      "from": null,
+      "to": "file-editor.search-project"
     }
   },
-  "ctrl-shift-k": {
-    "from": null,
-    "to": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "up",
-        "px": 20
-      }
+  "mod:file-editor > Input": {
+    "cmd-f": {
+      "from": null,
+      "to": "file-editor.find"
+    },
+    "cmd-shift-f": {
+      "from": null,
+      "to": "file-editor.search-project"
+    },
+    "ctrl-w": {
+      "from": null,
+      "to": "file-editor.close"
+    },
+    "cmd-w": {
+      "from": null,
+      "to": "file-editor.close"
+    },
+    "cmd-shift-v": {
+      "from": null,
+      "to": "file-editor.preview"
+    },
+    "cmd-\\": {
+      "from": null,
+      "to": "file-editor.split-right"
+    },
+    "cmd-alt-\\": {
+      "from": null,
+      "to": "file-editor.other-side"
+    },
+    "ctrl-shift-v": {
+      "from": null,
+      "to": "file-editor.preview"
     }
   },
-  "ctrl-shift-l": {
-    "from": null,
-    "to": {
-      "command": "pane.resize",
-      "args": {
-        "direction": "right",
-        "px": 20
-      }
+  "mod:file-explorer": {
+    "cmd-alt-c": {
+      "from": null,
+      "to": "file-explorer.copy-path"
+    },
+    "cmd-alt-shift-c": {
+      "from": null,
+      "to": "file-explorer.copy-relative-path"
+    },
+    "cmd-backspace": {
+      "from": null,
+      "to": "file-explorer.delete"
+    },
+    "cmd-alt-n": {
+      "from": null,
+      "to": "file-explorer.new-file"
+    },
+    "cmd-alt-shift-n": {
+      "from": null,
+      "to": "file-explorer.new-folder"
+    },
+    "f2": {
+      "from": null,
+      "to": "file-explorer.rename"
     }
   },
-  "cmd-shift-o": {
-    "from": null,
-    "to": "mod.open:open-with"
+  "mod:project-search": {
+    "alt-up": {
+      "from": null,
+      "to": "project-search.older"
+    },
+    "alt-down": {
+      "from": null,
+      "to": "project-search.newer"
+    },
+    "cmd-alt-enter": {
+      "from": null,
+      "to": "project-search.replace-all"
+    }
+  },
+  "mod:project-search > Input": {
+    "cmd-shift-f": {
+      "from": null,
+      "to": "project-search.toggle"
+    },
+    "down": {
+      "from": null,
+      "to": "project-search.list"
+    },
+    "tab": {
+      "from": null,
+      "to": "project-search.tab"
+    },
+    "shift-tab": {
+      "from": null,
+      "to": "project-search.back-tab"
+    },
+    "cmd-alt-enter": {
+      "from": null,
+      "to": "project-search.replace-all"
+    }
+  },
+  "mod:quick-actions": {
+    "cmd-n": {
+      "from": null,
+      "to": "quick-actions.new"
+    },
+    "cmd-e": {
+      "from": null,
+      "to": "quick-actions.edit"
+    }
+  },
+  "mod:go-to-file > Input": {
+    "up": {
+      "from": null,
+      "to": "go-to-file.up"
+    },
+    "down": {
+      "from": null,
+      "to": "go-to-file.down"
+    }
+  },
+  "mod:go-to > Input": {
+    "up": {
+      "from": null,
+      "to": "go-to.up"
+    },
+    "down": {
+      "from": null,
+      "to": "go-to.down"
+    }
   }
 }

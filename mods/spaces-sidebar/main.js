@@ -1700,7 +1700,7 @@ export default class Spaces extends View {
         .when(!collapsed, el => el.child(div().flex_1().min_w(0).truncate().child("Spaces"))
           .children(this.headSide ? [h_flex().min_w(0).overflow_hidden().mr(2).font_normal().child(this.headSide)] : [])
           .child(C.icon(t, "folder-new", C.chrome("folder-plus"), "New folder…", () => naming({ title: "New folder", on: here() }), { place: "sidebar" })))
-        .child(C.icon(t, "space-new", C.chrome("plus"), "New space", () => run("space.new"), { place: "sidebar" })))
+        .child(C.icon(t, "space-new", C.chrome("plus"), "New space", () => run("mod.open", { name: "new-workspace" }), { place: "sidebar" })))
       // Only a resize of the whole area should reveal the active space. The
       // bars change the list height while the user is scrolling away from it.
       .child(v_flex().id("spaces-body").flex_1().min_h(0).overflow_hidden()

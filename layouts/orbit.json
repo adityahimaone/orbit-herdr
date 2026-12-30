@@ -182,12 +182,12 @@
       "default": "letter",
       "choices": [
         {
-          "value": "letter",
-          "label": "Number"
-        },
-        {
           "value": "color",
           "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
         }
       ]
     },
@@ -195,7 +195,7 @@
       "kind": "choice",
       "label": "Agents",
       "description": "Where agents are listed: in a list of their own under the spaces, or under each space.",
-      "default": "spaces",
+      "default": "list",
       "choices": [
         {
           "value": "list",
@@ -205,7 +205,20 @@
           "value": "spaces",
           "label": "Under their spaces"
         }
-      ]
+      ],
+      "set": {
+        "spaces": {
+          "agents": {
+            "size": {
+              "px": 0
+            },
+            "min": 0
+          },
+          "sidebar-lists": {
+            "divider": null
+          }
+        }
+      }
     },
     "helpers": {
       "kind": "choice",
@@ -274,15 +287,35 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-side",
+            "mod": "side-names",
             "props": {
               "part": "top"
             }
           }
         },
         {
+          "id": "usage-side",
+          "type": "block",
+          "size": {
+            "px": 62
+          },
+          "content": {
+            "mod": "agent-usage",
+            "props": {
+              "role": "side"
+            }
+          },
+          "hidden": true
+        },
+        {
           "id": "sidebar-lists",
           "type": "column",
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          },
           "children": [
             {
               "id": "spaces",
@@ -294,6 +327,17 @@
               "content": {
                 "mod": "spaces-sidebar"
               }
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "size": {
+                "weight": 1
+              },
+              "min": 90,
+              "content": {
+                "mod": "mark-agents-unread"
+              }
             }
           ]
         },
@@ -301,7 +345,7 @@
           "id": "moon",
           "type": "block",
           "size": {
-            "px": 260
+            "px": 200
           },
           "min": 0,
           "content": {
@@ -315,11 +359,25 @@
             "px": 32
           },
           "content": {
-            "mod": "sheet-side",
+            "mod": "side-names",
             "props": {
               "part": "foot"
             }
           }
+        },
+        {
+          "id": "machine-stats",
+          "type": "block",
+          "size": {
+            "px": 0
+          },
+          "content": {
+            "mod": "machine-stats",
+            "props": {
+              "headless": true
+            }
+          },
+          "hidden": true
         }
       ],
       "background": "chrome"
@@ -337,7 +395,7 @@
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-tabs"
+            "mod": "tabs-names"
           },
           "background": {
             "image": "backgrounds/sky.png",
@@ -394,7 +452,10 @@
                       "lone": true,
                       "header": {
                         "content": {
-                          "mod": "sheet-pane"
+                          "mod": "pane-names",
+                          "props": {
+                            "terminalHistory": true
+                          }
                         },
                         "program_background": true,
                         "height": 32
@@ -421,10 +482,7 @@
                           "id": "files",
                           "type": "block",
                           "content": {
-                            "mod": "files",
-                            "props": {
-                              "bare": true
-                            }
+                            "mod": "file-explorer"
                           }
                         },
                         {
@@ -432,6 +490,27 @@
                           "type": "block",
                           "content": {
                             "mod": "git-panel"
+                          }
+                        },
+                        {
+                          "id": "search",
+                          "type": "block",
+                          "content": {
+                            "mod": "project-search",
+                            "props": {
+                              "back": {
+                                "stack": "panel-body",
+                                "child": "files"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "id": "issues",
+                          "type": "block",
+                          "hidden": true,
+                          "content": {
+                            "mod": "issues"
                           }
                         }
                       ]
@@ -457,9 +536,101 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "status-row",
+          "type": "row",
+          "resizable": false,
+          "size": {
+            "px": 28
+          },
+          "children": [
+            {
+              "id": "status",
+              "type": "block",
+              "content": {
+                "mod": "hide-names",
+                "props": {
+                  "manageFeatures": true
+                }
+              },
+              "size": {
+                "weight": 1
+              }
+            },
+            {
+              "id": "spotify-status",
+              "type": "block",
+              "content": {
+                "mod": "spotify-mini",
+                "props": {
+                  "statusBlock": "spotify-status"
+                }
+              },
+              "size": {
+                "px": 32
+              },
+              "hidden": true
+            },
+            {
+              "id": "back-forward",
+              "type": "block",
+              "content": {
+                "mod": "back-and-forward"
+              },
+              "size": {
+                "px": 58
+              }
+            },
+            {
+              "id": "quick-actions-status",
+              "type": "block",
+              "content": {
+                "mod": "quick-actions",
+                "props": {
+                  "part": "status"
+                }
+              },
+              "size": {
+                "px": 34
+              }
+            }
+          ]
+        },
+        {
+          "id": "search-keys-row",
+          "type": "row",
+          "size": {
+            "px": 0
+          },
+          "children": [
+            {
+              "id": "search-keys",
+              "type": "block",
+              "content": {
+                "mod": "project-search",
+                "props": {
+                  "keys": true,
+                  "show": {
+                    "stack": "panel-body",
+                    "child": "search",
+                    "panel": "panel"
+                  }
+                }
+              },
+              "size": {
+                "px": 0
+              }
+            }
+          ]
         }
       ]
     }
   ],
+  "link_handlers": [
+    "editor-links"
+  ],
+  "toast": "toast-names",
+  "terminal_menu": "pane-menu",
   "theme": "fase"
 }
