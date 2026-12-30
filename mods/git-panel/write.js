@@ -1,3 +1,4 @@
+// Changed for orbit-herdr: the commit message writer is off. From herdr-powertools (Apache 2.0). See licenses/.
 // A commit message written by a coding agent's command-line program, with the change and
 // earlier messages as its prompt. Each program has its own file, `writer-<tool>.js`.
 //

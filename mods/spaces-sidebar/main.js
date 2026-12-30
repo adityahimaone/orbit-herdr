@@ -1,3 +1,5 @@
+// Changed for orbit-herdr: the mark is a circle with the space number, colored by its most urgent agent.
+// From herdr-powertools (Apache 2.0), itself from Herdr. See licenses/.
 // The spaces: stable colored avatars, worktrees under their checkout,
 // grouped by machine when more than one is known. After a space's name, the repo
 // its first terminal is in now, only where unusual: branch, ahead/behind. Agent state lives in the agents list (or under each space, below). Click to

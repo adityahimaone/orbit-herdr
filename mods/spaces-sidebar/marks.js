@@ -1,3 +1,5 @@
+// Changed for orbit-herdr: the mark is a circle with the space number, colored by its most urgent agent.
+// From herdr-powertools (Apache 2.0), itself from Herdr. See licenses/.
 import { div, image, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { markFill } from "./colors.js";
