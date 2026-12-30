@@ -23,7 +23,7 @@ const files = ["layouts/orbit.json", "themes/fase.json", "backgrounds/sky.png",
   ...readdirSync(join(here, "mods")).map(m => `mods/${m}`)];
 const read = path => JSON.parse(readFileSync(path, "utf8"));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const herdr = (...args) => execFileSync("herdr-app", args, { encoding: "utf8", timeout: 30000, env: { ...process.env, HERDR_APP_HOME: app } });
+const herdr = (...args) => execFileSync("herdr-app", args, { encoding: "utf8", timeout: 120000, env: { ...process.env, HERDR_APP_HOME: app } });
 const ours = existsSync(mark) ? read(mark).files : [];
 
 // macOS notifications. Settings > Alerts has the same switch; a choice made after installing stays.
@@ -41,6 +41,27 @@ function alerts(back) {
   }
   if (!dry) writeFileSync(path, JSON.stringify(all, null, 2) + "\n");
   console.log(`Notifications ${dry ? "to set" : "set"}: ${all.notifications ?? "Herdr's default"}`);
+}
+
+// A check that is slow (Herdr is still reloading what was just copied) is tried once more. A mod
+// that cannot be checked is named at the end; it never leaves the install half done.
+function checkMods(mods) {
+  const unchecked = [];
+  for (const f of mods) {
+    let error;
+    for (let tries = 0; tries < 2; tries++) {
+      try { herdr("check", join(app, f)); error = null; break; }
+      catch (e) { error = e; if (e.code !== "ETIMEDOUT") break; }
+    }
+    if (!error) { console.log(`Check passed: ${f}`); continue; }
+    const why = error.code === "ETIMEDOUT" ? "no answer in 2 minutes" : String(error.stderr || error.message).trim().split("\n")[0];
+    console.log(`Check NOT passed: ${f}: ${why}`);
+    unchecked.push(f);
+  }
+  if (unchecked.length) {
+    console.log(`Not checked or failed: ${unchecked.join(", ")}`);
+    process.exitCode = 1;
+  }
 }
 
 function backup() {
@@ -91,7 +112,7 @@ if (remove) {
     cpSync(join(here, f), join(app, f), { recursive: true });
   }
   if (!dry) { mkdirSync(dirname(mark), { recursive: true }); writeFileSync(mark, JSON.stringify({ ...(existsSync(mark) ? read(mark) : {}), files: [...new Set([...ours, ...files])] }, null, 2) + "\n"); }
-  if (!dry) for (const f of files.filter(f => f.startsWith("mods/"))) { herdr("check", join(app, f)); console.log(`Check passed: ${f}`); }
+  if (!dry) checkMods(files.filter(f => f.startsWith("mods/")));
   keys(false);
   alerts(false);
   if (!dry) { herdr("do", "layout.switch", '{"name":"orbit"}'); console.log(herdr("status").match(/"errors": \[[^]*?\]/)?.[0] ?? "status has no errors field"); }
