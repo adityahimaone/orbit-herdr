@@ -573,6 +573,19 @@
               "hidden": true
             },
             {
+              "id": "orbit-cards",
+              "type": "block",
+              "size": {
+                "px": 84
+              },
+              "content": {
+                "mod": "orbit-cards",
+                "props": {
+                  "part": "status"
+                }
+              }
+            },
+            {
               "id": "back-forward",
               "type": "block",
               "content": {

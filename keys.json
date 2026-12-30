@@ -247,6 +247,10 @@
     "cmd-n": {
       "from": "space.new",
       "to": "mod.open:new-workspace"
+    },
+    "ctrl-cmd-o": {
+      "from": null,
+      "to": "mod.open:orbit-cards"
     }
   },
   "mod:file-editor": {

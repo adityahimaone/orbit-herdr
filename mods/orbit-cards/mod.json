@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Orbit cards",
+  "overlay": { "kind": "dialog", "width": 640, "height": 0.8 },
+  "palette": [
+    { "title": "Orbit cards…", "command": "mod.open", "args": { "name": "orbit-cards" }, "words": "kanban needs you review running board" }
+  ]
+}

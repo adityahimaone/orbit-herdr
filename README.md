@@ -33,6 +33,7 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 | `Cmd+Option+B` | Right panel |
 | `Ctrl+Shift+H J K L` | Resize the pane |
 | `Cmd+Shift+O` | Open the folder in an editor |
+| `Ctrl+Cmd+O` | Orbit cards |
 | `Cmd+N` | New workspace: folder, agent, worktree |
 | `Cmd+O` | Go to file |
 | `Cmd+Shift+F` | Search the project |
@@ -48,7 +49,7 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 
 | Path | From | Changed |
 | --- | --- | --- |
-| `mods/orbit-moon`, `mods/new-workspace`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
+| `mods/orbit-moon`, `mods/new-workspace`, `mods/orbit-cards`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
 | `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; New space opens the dialog |
 | `mods/side-names` | herdr-powertools 25d54f0 | New space opens the dialog |
 | `mods/git-panel` | herdr-powertools 25d54f0 | Commit message writer off (`write.js`) |
@@ -65,6 +66,18 @@ Claude, Codex, agy and the other agents are in one widget. Its online quota chec
 Test files of the copied mods are left out. [herdr-powertools](https://github.com/stefanoginella/herdr-powertools) and [herdr-kanso](https://github.com/jlopezlira/herdr-kanso) are Apache 2.0; see `licenses/`.
 
 To take an update, compare the new version with the commit above, copy what is wanted, and repeat the changes in this table.
+
+## Orbit cards
+
+The status bar shows how many Orbit cards need me; clicking it lists them with what is running and waiting for review. It only reads, through `orbit-link call`, so the agent token stays in orbit-link's store and the mod never sees it. It reads every 2 minutes while the window is visible.
+
+Set up once:
+
+1. In Orbit, MCP hub > Agents: add an agent for Herdr with the `orbit` connection.
+2. In MCP hub > Rules, let it run `orbit/kanban_boards`, `orbit/kanban_cards` and `orbit/kanban_card` without approval.
+3. On the Mac, save its four values: `orbit-link set ORBIT_MCP_URL`, then `ORBIT_MCP_TOKEN`, `ORBIT_MCP_ACCESS_ID`, `ORBIT_MCP_ACCESS_SECRET`. Type them there, never in a chat.
+
+On each board, choose what agents may see; a board set to none does not show up.
 
 ## Rules
 
