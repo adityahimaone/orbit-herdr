@@ -1,0 +1,154 @@
+{
+  "cmd-w": {
+    "from": "tab.close",
+    "to": "pane.close"
+  },
+  "cmd-p": {
+    "from": "mod.open:picker",
+    "to": "mod.open:go-to"
+  },
+  "cmd-shift-w": {
+    "from": "pane.close",
+    "to": "space.close"
+  },
+  "cmd-1": {
+    "from": "tab.select:1",
+    "to": "space.select:1"
+  },
+  "cmd-2": {
+    "from": "tab.select:2",
+    "to": "space.select:2"
+  },
+  "cmd-3": {
+    "from": "tab.select:3",
+    "to": "space.select:3"
+  },
+  "cmd-4": {
+    "from": "tab.select:4",
+    "to": "space.select:4"
+  },
+  "cmd-5": {
+    "from": "tab.select:5",
+    "to": "space.select:5"
+  },
+  "cmd-6": {
+    "from": "tab.select:6",
+    "to": "space.select:6"
+  },
+  "cmd-7": {
+    "from": "tab.select:7",
+    "to": "space.select:7"
+  },
+  "cmd-8": {
+    "from": "tab.select:8",
+    "to": "space.select:8"
+  },
+  "cmd-9": {
+    "from": "tab.select:9",
+    "to": "space.select:9"
+  },
+  "ctrl-1": {
+    "from": "space.select:1",
+    "to": "tab.select:1"
+  },
+  "ctrl-2": {
+    "from": "space.select:2",
+    "to": "tab.select:2"
+  },
+  "ctrl-3": {
+    "from": "space.select:3",
+    "to": "tab.select:3"
+  },
+  "ctrl-4": {
+    "from": "space.select:4",
+    "to": "tab.select:4"
+  },
+  "ctrl-5": {
+    "from": "space.select:5",
+    "to": "tab.select:5"
+  },
+  "ctrl-6": {
+    "from": "space.select:6",
+    "to": "tab.select:6"
+  },
+  "ctrl-7": {
+    "from": "space.select:7",
+    "to": "tab.select:7"
+  },
+  "ctrl-8": {
+    "from": "space.select:8",
+    "to": "tab.select:8"
+  },
+  "ctrl-9": {
+    "from": "space.select:9",
+    "to": "tab.select:9"
+  },
+  "ctrl-cmd-]": {
+    "from": null,
+    "to": "space.next"
+  },
+  "ctrl-cmd-[": {
+    "from": null,
+    "to": "space.prev"
+  },
+  "cmd-r": {
+    "from": null,
+    "to": "tab.rename"
+  },
+  "cmd-shift-r": {
+    "from": null,
+    "to": "space.rename"
+  },
+  "cmd-alt-b": {
+    "from": null,
+    "to": "layout.toggle:panel"
+  },
+  "cmd-shift-u": {
+    "from": null,
+    "to": "orbit-moon.next"
+  },
+  "ctrl-shift-h": {
+    "from": null,
+    "to": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "left",
+        "px": 20
+      }
+    }
+  },
+  "ctrl-shift-j": {
+    "from": null,
+    "to": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "down",
+        "px": 20
+      }
+    }
+  },
+  "ctrl-shift-k": {
+    "from": null,
+    "to": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "up",
+        "px": 20
+      }
+    }
+  },
+  "ctrl-shift-l": {
+    "from": null,
+    "to": {
+      "command": "pane.resize",
+      "args": {
+        "direction": "right",
+        "px": 20
+      }
+    }
+  },
+  "cmd-shift-o": {
+    "from": null,
+    "to": "mod.open:open-with"
+  }
+}
