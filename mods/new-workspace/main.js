@@ -18,14 +18,21 @@ export default class NewWorkspace extends View {
     const space = spaces().find((s) => s.id === f?.space) ?? spaces().find((s) => s.active);
     const here = space?.machine ? null : f?.cwd || panes().find((p) => p.focused)?.cwd || space?.folder;
     this.folder = here || home();
+    // From a card (orbit-cards): its workspace name, base branch and a branch name to start with.
+    const from = props() ?? {};
+    this.hint = from.hint ?? "";
+    this.base = from.base ?? "";
+    this.wanted = from.branch ?? "";
+    this.known = {};
     this.recent = [];
     this.agents = [];
     this.pick = "shell";
-    this.worktree = false;
+    this.worktree = Boolean(this.wanted);
     this.repo = null;
     this.error = null;
     this.busy = false;
     this.branch = InputState.new({ placeholder: "Branch name, for example fix/login" });
+    if (this.wanted) this.branch.set_value(this.wanted);
     this.branch.on("submit", (_e, cx) => this.create(cx));
     this.branch.on("change", (_e, cx) => { this.error = null; cx.notify(); });
     if (checking()) return;
@@ -33,6 +40,13 @@ export default class NewWorkspace extends View {
       const saved = await this.load();
       this.recent = saved.recent ?? [];
       this.pick = saved.pick ?? "shell";
+      this.known = saved.known ?? {};
+      // The folder used for this workspace before, else an open one with its name.
+      if (this.hint) {
+        const match = this.known[this.hint] ?? [...this.recent, ...spaces().filter((s) => !s.machine).map((s) => s.folder)]
+          .find((f) => f && base(f).toLowerCase() === this.hint.toLowerCase());
+        if (match) this.choose(match, cx);
+      }
       this.agents = await knownAgents().then((all) => all.filter((a) => a.installed)).catch(() => []);
       cx.notify();
     });
@@ -46,7 +60,8 @@ export default class NewWorkspace extends View {
   async save() {
     const before = await readTextFile(STORE());
     const recent = [this.folder, ...this.recent.filter((f) => f !== this.folder)].slice(0, RECENTS);
-    await writeTextFile(STORE(), JSON.stringify({ recent, pick: this.pick }) + "\n", before);
+    const known = this.hint ? { ...this.known, [this.hint]: this.folder } : this.known;
+    await writeTextFile(STORE(), JSON.stringify({ recent, pick: this.pick, known }) + "\n", before);
   }
 
   // Is the chosen folder inside a git repository? Only then is a worktree offered.
@@ -57,7 +72,7 @@ export default class NewWorkspace extends View {
       const r = await git(folder, ["rev-parse", "--show-toplevel"]).catch(() => null);
       if (folder !== this.folder) return;
       this.repo = r?.code === 0 ? r.stdout.trim() : null;
-      if (!this.repo) this.worktree = false;
+      if (!this.repo && !this.wanted) this.worktree = false;
       cx.notify();
     });
   }
@@ -87,9 +102,18 @@ export default class NewWorkspace extends View {
     if ((await git(this.repo, ["check-ref-format", "--branch", branch])).code !== 0) throw new Error(`"${branch}" is not a valid branch name.`);
     const target = `${this.repo}-${branch.replace(/[^A-Za-z0-9._-]+/g, "-")}`;
     const exists = (await git(this.repo, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`])).code === 0;
-    const r = await git(this.repo, exists ? ["worktree", "add", target, branch] : ["worktree", "add", "-b", branch, target]);
+    const r = await git(this.repo, exists ? ["worktree", "add", target, branch] : ["worktree", "add", "-b", branch, target, ...(await this.from())]);
     if (r.code !== 0) throw new Error((r.stderr || r.stdout).trim().slice(0, 300));
     return target;
+  }
+
+  // The commit a new branch starts at: the card's base branch, here or on origin, else where the repo is.
+  async from() {
+    if (!this.base) return [];
+    for (const ref of [`refs/heads/${this.base}`, `refs/remotes/origin/${this.base}`]) {
+      if ((await git(this.repo, ["rev-parse", "--verify", "--quiet", ref])).code === 0) return [ref];
+    }
+    throw new Error(`The base branch "${this.base}" is not in this repository. Fetch it first.`);
   }
 
   create(cx) {
@@ -99,6 +123,7 @@ export default class NewWorkspace extends View {
     cx.notify();
     cx.spawn(async (cx) => {
       try {
+        if (this.worktree && !this.repo) throw new Error("This folder is not a git repository. Choose the card's repository, or turn New worktree off.");
         const folder = this.worktree ? await this.addWorktree() : this.folder;
         const agent = this.agents.find((a) => a.name === this.pick);
         await this.save().catch(() => {});
@@ -138,6 +163,7 @@ export default class NewWorkspace extends View {
         cx.stop_propagation();
       })
       .child(div().text_size(16).font_semibold().text_color(t.foreground).child("New workspace"))
+      .when(Boolean(this.hint), (el) => el.child(div().text_size(12).text_color(muted).child(`For a card in "${this.hint}"${this.base ? `, from ${this.base}` : ""}. Check the folder.`)))
       .child(v_flex().gap(4)
         .child(label("Folder"))
         .children(this.folders().map(row))
@@ -147,7 +173,7 @@ export default class NewWorkspace extends View {
         .child(h_flex().flex_wrap().gap(6)
           .child(chip("shell", "Empty shell", !this.agents.some((a) => a.name === this.pick), (cx) => { this.pick = "shell"; cx.notify(); }))
           .children(this.agents.map((a, i) => chip(`agent-${i}`, a.name, this.pick === a.name, (cx) => { this.pick = a.name; cx.notify(); })))))
-      .when(Boolean(this.repo), (el) => el.child(v_flex().gap(6)
+      .when(Boolean(this.repo) || this.worktree, (el) => el.child(v_flex().gap(6)
         .child(label("Git"))
         .child(h_flex().child(chip("worktree", "New worktree", this.worktree, (cx) => {
           this.worktree = !this.worktree;

@@ -5,6 +5,7 @@ import { checking, closeOverlay, openOverlay, props, shared, setShared, theme, w
 import { GROUPS, Stop, detail, load, needsYou } from "./cards.js";
 
 const DATA = "orbit-cards.data";
+const branchFor = (title) => "card/" + (title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || "task");
 const EVERY = 120000; // Orbit's database has a daily read limit, so no faster than this.
 
 export default class OrbitCards extends View {
@@ -54,6 +55,13 @@ export default class OrbitCards extends View {
     });
   }
 
+  // Hands the card to the New workspace dialog. Nothing happens until Create is pressed there.
+  openWorkspace(card) {
+    const { workspace, base } = this.body;
+    closeOverlay(props().overlay);
+    openOverlay({ mod: "new-workspace", kind: "dialog", props: { hint: workspace, base, branch: branchFor(card.title) } });
+  }
+
   render() {
     const t = theme();
     const muted = t.muted ?? t.dim;
@@ -86,8 +94,13 @@ export default class OrbitCards extends View {
         .when(Boolean(this.body) && !this.body?.error, (el) => el
           .child(block("Task", this.body.prompt))
           .child(block("Done when", this.body.acceptance))
-          .child(block("Branch", this.body.branch))
-          .children(this.body.comments.map((c) => block(c.author, c.body))))));
+          .child(block("Workspace", this.body.workspace))
+          .child(block("Base branch", this.body.base))
+          .children(this.body.comments.map((c) => block(c.author, c.body)))
+          .child(h_flex().child(Button.new(`open-${card.id}`).h(28).px(10).rounded(6).border_1().border_color(t.accent).text_size(13).text_color(t.foreground)
+            .hover((s) => s.bg(t.hover ?? t.selected))
+            .on_click(() => this.openWorkspace(card))
+            .child("Open as workspace"))))));
     const head = h_flex().items_center().justify_between()
       .child(div().text_size(16).font_semibold().text_color(t.foreground).child("Orbit cards"))
       .child(h_flex().gap(8).items_center()

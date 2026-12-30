@@ -71,7 +71,7 @@ To take an update, compare the new version with the commit above, copy what is w
 
 ## Orbit cards
 
-The status bar shows how many Orbit cards need me; clicking it lists them with what is running and waiting for review. It only reads, through `orbit-link call`, so the agent token stays in orbit-link's store and the mod never sees it. It reads every 2 minutes while the window is visible.
+The status bar shows how many Orbit cards need me; clicking it lists them with what is running and waiting for review. A card's **Open as workspace** fills the New workspace dialog with its repository folder (remembered per Orbit workspace) and a new branch from the card's base branch. It only reads from Orbit, through `orbit-link call`, so the agent token stays in orbit-link's store and the mod never sees it. It reads every 2 minutes while the window is visible.
 
 Set up once:
 

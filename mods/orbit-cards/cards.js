@@ -50,7 +50,8 @@ export async function detail(id) {
   return {
     prompt: plain(got.card.prompt, 4000),
     acceptance: plain(got.card.acceptance, 2000),
-    branch: plain(got.card.branch, 200),
+    workspace: plain(got.card.workspace, 80),
+    base: plain(got.card.base, 200),
     comments: got.comments.slice(-5).map((c) => ({ author: plain(c.author, 60), body: plain(c.body, 1000) })),
   };
 }
