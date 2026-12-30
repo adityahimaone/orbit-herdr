@@ -50,7 +50,7 @@ If the window breaks, `Ctrl+Alt+Shift+Escape` returns to Herdr's default.
 | Path | From | Changed |
 | --- | --- | --- |
 | `mods/orbit-moon`, `mods/new-workspace`, `mods/orbit-cards`, `themes/fase.json`, `backgrounds`, `art` | Own work | |
-| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; New space opens the dialog |
+| `mods/spaces-sidebar` | herdr-powertools 25d54f0 | Status circle with the workspace number; New space opens the dialog; New folder button moved to the right-click menu |
 | `mods/side-names` | herdr-powertools 25d54f0 | New space opens the dialog |
 | `mods/git-panel` | herdr-powertools 25d54f0 | Commit message writer off (`write.js`) |
 | `mods/open-with` | herdr-kanso 5eaef55 | No |

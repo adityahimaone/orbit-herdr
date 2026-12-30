@@ -1690,7 +1690,7 @@ export default class Spaces extends View {
       this.revealedAt = position;
       if (at >= 0) tracker.reveal(at, cx);
     }
-    // Sheet-side's heading: "Spaces", then this mod's New folder, then New space.
+    // Sheet-side's heading: "Spaces", then New space. New folder is in the right-click menu.
     return v_flex().size_full().min_h(0).text_size(13)
       .child(h_flex().id("spaces-head").h(30).flex_none().mt(1).mx(collapsed ? 0 : 8).px(collapsed ? 0 : 8).items_center().justify_between()
         .text_size(11.5).font_medium().text_color(t.dim)
@@ -1698,8 +1698,7 @@ export default class Spaces extends View {
         .when(collapsed, el => el.justify_center())
         // Too narrow for all: the title gives way first, then the figures. The buttons stay.
         .when(!collapsed, el => el.child(div().flex_1().min_w(0).truncate().child("Spaces"))
-          .children(this.headSide ? [h_flex().min_w(0).overflow_hidden().mr(2).font_normal().child(this.headSide)] : [])
-          .child(C.icon(t, "folder-new", C.chrome("folder-plus"), "New folder…", () => naming({ title: "New folder", on: here() }), { place: "sidebar" })))
+          .children(this.headSide ? [h_flex().min_w(0).overflow_hidden().mr(2).font_normal().child(this.headSide)] : []))
         .child(C.icon(t, "space-new", C.chrome("plus"), "New space", () => run("mod.open", { name: "new-workspace" }), { place: "sidebar" })))
       // Only a resize of the whole area should reveal the active space. The
       // bars change the list height while the user is scrolling away from it.

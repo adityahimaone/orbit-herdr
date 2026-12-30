@@ -1,3 +1,4 @@
+// Changed for orbit-herdr: New space on this computer opens the new-workspace dialog.
 // The sidebar's right-click menus, opened as a popup with props { menu, target, keys }:
 //   "space":  Herdr's space actions, opening the project in an editor, starting and stopping its
 //             containers, and moving it between folders. target { id, git, nested, kids,
@@ -165,7 +166,7 @@ function rows(p, apps, adminer, moving) {
   const on = tg.machine !== undefined ? tg.machine : spaces().find((s) => s.active)?.machine ?? null;
   return [
     { label: "New folder…", icon: "folder-plus", hint: names.machine(on) ?? "", act: () => naming({ title: on ? `New folder on ${names.machine(on)}` : "New folder", on }) },
-    { label: "New space", icon: "plus", hint: shortcut("space.new"), act: () => run("space.new", { machine: on ?? "" }) },
+    { label: "New space", icon: "plus", hint: shortcut("space.new"), act: () => on ? run("space.new", { machine: on }) : run("mod.open", { name: "new-workspace" }) },
   ];
 }
 
